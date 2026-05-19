@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Làm chủ Tự động hóa &amp; Hiệu suất Văn phòng</title>
+  <meta name="description" content="Khóa học tự động hóa văn phòng với Excel, Python và AI giúp tiết kiệm thời gian, tăng hiệu suất và xây dựng hệ thống làm việc thông minh.">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Làm chủ Tự động hóa & Hiệu suất Văn phòng",
+    "description": "Khóa học giúp học viên tự động hóa báo cáo, xử lý dữ liệu, tối ưu quy trình văn phòng với Excel, Python và công cụ AI.",
+    "provider": {
+      "@type": "Organization",
+      "name": "AutoMaster Academy"
+    },
+    "offers": {
+      "@type": "Offer",
+      "category": "Education",
+      "priceCurrency": "VND",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap');
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow: hidden;
+    }
+
+    .app-shell {
+      height: 100%;
+      width: 100%;
+      overflow: auto;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.22), transparent 28%),
+        radial-gradient(circle at 85% 18%, rgba(250, 204, 21, 0.12), transparent 22%),
+        radial-gradient(circle at 50% 90%, rgba(20, 184, 166, 0.15), transparent 32%),
+        #0F172A;
+      color: #EAFBFF;
+      font-family: "Chakra Petch", sans-serif;
+      position: relative;
+    }
+
+    .particle-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.78;
+    }
+
+    .diamond-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(45deg, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+        linear-gradient(-45deg, rgba(250, 204, 21, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at center, black, transparent 75%);
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .diamond-glow {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diamond-glow::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(from 180deg, transparent, rgba(34, 211, 238, 0.85), transparent, rgba(250, 204, 21, 0.75), transparent);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: -1;
+      filter: blur(12px);
+    }
+
+    .diamond-glow:hover::before {
+      opacity: 1;
+    }
+
+    .hero-title {
+      font-family: "Fraunces", serif;
+      background: linear-gradient(92deg, #22D3EE 0%, #67E8F9 38%, #38BDF8 68%, #EAFBFF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.05em;
+    }
+
+    .hologram {
+      transform-style: preserve-3d;
+      animation: floatHolo 7s ease-in-out infinite;
+    }
+
+    @keyframes floatHolo {
+      0%, 100% { transform: translateY(0%) rotateX(58deg) rotateZ(-16deg); }
+      50% { transform: translateY(-4%) rotateX(62deg) rotateZ(-11deg); }
+    }
+
+    .data-dot {
+      animation: stream 3.8s linear infinite;
+    }
+
+    @keyframes stream {
+      0% { transform: translate(-20%, 50%) scale(0.5); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translate(120%, -70%) scale(1.1); opacity: 0; }
+    }
+
+    .float-icon {
+      animation: iconDrift 5.5s ease-in-out infinite;
+    }
+
+    .float-icon:nth-child(2) { animation-delay: -1.4s; }
+    .float-icon:nth-child(3) { animation-delay: -2.7s; }
+
+    @keyframes iconDrift {
+      0%, 100% { transform: translateY(0%) rotate(-2deg); }
+      50% { transform: translateY(-12%) rotate(4deg); }
+    }
+
+    .course-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      transform-style: preserve-3d;
+    }
+
+    .course-card:hover {
+      transform: perspective(900px) rotateX(4deg) rotateY(-5deg) translateY(-8px);
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 26px 90px rgba(34, 211, 238, 0.18);
+    }
+
+    .glow-button {
+      box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .glow-button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 0 26px rgba(34, 211, 238, 0.72), 0 0 54px rgba(34, 211, 238, 0.25);
+    }
+
+    .testimonial-frame {
+      position: relative;
+    }
+
+    .testimonial-frame::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 28px;
+      background: linear-gradient(90deg, transparent, #22D3EE, #FACC15, transparent);
+      background-size: 280% 100%;
+      animation: borderRun 3.8s linear infinite;
+      z-index: -1;
+      filter: blur(6px);
+    }
+
+    @keyframes borderRun {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 280% 50%; }
+    }
+
+    .before-after-track {
+      background: linear-gradient(90deg, rgba(248, 113, 113, 0.24), rgba(34, 211, 238, 0.25));
+    }
+
+    .fab-bot {
+      animation: botPulse 2.7s ease-in-out infinite;
+    }
+
+    @keyframes botPulse {
+      0%, 100% { transform: translateY(0%) scale(1); box-shadow: 0 0 24px rgba(34, 211, 238, 0.35); }
+      50% { transform: translateY(-8%) scale(1.04); box-shadow: 0 0 42px rgba(250, 204, 21, 0.35); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid #FACC15;
+      outline-offset: 3px;
+    }
+
+    .app-modal {
+      display: none;
+    }
+
+    .app-modal.open {
+      display: flex;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        letter-spacing: -0.035em;
+      }
+      .hologram {
+        animation-duration: 8.5s;
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="app-shell">
+   <canvas id="particleCanvas" class="particle-field" aria-hidden="true"></canvas>
+   <div class="diamond-grid" aria-hidden="true"></div>
+   <header class="sticky top-0 z-40 w-full border-b border-white/10 bg-slate-950/35 backdrop-blur-2xl">
+    <nav class="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8" aria-label="Điều hướng chính"><a href="#hero" class="flex items-center gap-3"> <span class="grid h-10 w-10 place-items-center rounded-2xl border border-cyan-300/35 bg-cyan-300/10 text-cyan-200 shadow-[0_0_28px_rgba(34,211,238,0.28)]"> <i data-lucide="sparkles" aria-hidden="true"></i> </span> <span id="brandText" class="font-bold tracking-wide text-white">AutoMaster Academy</span> </a>
+     <div class="hidden items-center gap-7 text-sm text-cyan-50/78 md:flex"><a href="#courses" class="hover:text-cyan-200">Khóa học</a> <a href="#before-after" class="hover:text-cyan-200">Hiệu quả</a> <a href="#pricing" class="hover:text-cyan-200">Học phí</a> <a href="#testimonial" class="hover:text-cyan-200">Học viên</a>
+     </div><a id="headerCta" href="#pricing" class="glow-button rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-bold text-slate-950"> Đăng ký ngay </a>
+    </nav>
+   </header>
+   <main class="relative z-10">
+    <section id="hero" class="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:px-8 lg:pb-24">
+     <div class="reveal">
+      <div id="heroBadge" class="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-sm font-semibold text-cyan-100 shadow-[0_0_32px_rgba(34,211,238,0.12)]"><span class="h-2 w-2 rounded-full bg-yellow-300 shadow-[0_0_18px_rgba(250,204,21,0.9)]"></span> Lộ trình tăng tốc năng suất 2026
+      </div>
+      <h1 id="heroTitle" class="hero-title text-5xl font-black leading-[0.95] sm:text-6xl lg:text-7xl">Làm chủ Tự động hóa &amp; Hiệu suất Văn phòng</h1>
+      <p id="heroSubtitle" class="mt-6 max-w-2xl text-lg leading-8 text-cyan-50/78 sm:text-xl">Biến công việc lặp lại thành hệ thống tự vận hành. Học cách dùng Excel, Python và AI để tạo báo cáo, xử lý dữ liệu và tối ưu quy trình như một chuyên gia vận hành tương lai.</p>
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row"><a id="mainCta" href="#pricing" class="glow-button diamond-glow relative rounded-full bg-cyan-300 px-7 py-4 text-center font-extrabold text-slate-950"> Đăng ký ngay </a> <a href="#before-after" class="rounded-full border border-white/18 bg-white/8 px-7 py-4 text-center font-bold text-cyan-50 backdrop-blur-xl hover:bg-white/14"> Xem hiệu quả thực tế </a>
+      </div>
+      <div class="mt-10 grid grid-cols-3 gap-3 sm:max-w-xl">
+       <div class="glass rounded-3xl p-4">
+        <p class="counter text-3xl font-black text-cyan-200" data-target="500">0</p>
+        <p class="mt-1 text-xs text-cyan-50/68">giờ tiết kiệm/năm</p>
+       </div>
+       <div class="glass rounded-3xl p-4">
+        <p class="counter text-3xl font-black text-cyan-200" data-target="92">0</p>
+        <p class="mt-1 text-xs text-cyan-50/68">% tác vụ tự động</p>
+       </div>
+       <div class="glass rounded-3xl p-4">
+        <p class="counter text-3xl font-black text-cyan-200" data-target="4">0</p>
+        <p class="mt-1 text-xs text-cyan-50/68">tuần ứng dụng</p>
+       </div>
+      </div>
+     </div>
+     <div class="reveal relative min-h-[520px]">
+      <div class="absolute left-2 top-10 z-20 flex flex-col gap-4 sm:left-6">
+       <div class="float-icon glass rounded-3xl p-4 text-emerald-200">
+        <div class="text-2xl font-black">
+         XL
+        </div>
+        <div class="text-xs text-cyan-50/70">
+         Excel
+        </div>
+       </div>
+       <div class="float-icon glass rounded-3xl p-4 text-blue-200">
+        <div class="text-2xl font-black">
+         Py
+        </div>
+        <div class="text-xs text-cyan-50/70">
+         Python
+        </div>
+       </div>
+       <div class="float-icon glass rounded-3xl p-4 text-yellow-200"><i data-lucide="bot" class="h-8 w-8" aria-hidden="true"></i>
+        <div class="text-xs text-cyan-50/70">
+         Robot
+        </div>
+       </div>
+      </div>
+      <div class="absolute right-0 top-0 h-full w-[88%] rounded-[2rem] border border-cyan-200/20 bg-cyan-300/8 shadow-[0_0_90px_rgba(34,211,238,0.18)] backdrop-blur-2xl"></div>
+      <div id="parallaxHolo" class="hologram absolute right-3 top-24 w-[82%] rounded-[2rem] border border-cyan-200/24 bg-slate-950/55 p-5 shadow-[0_38px_100px_rgba(0,0,0,0.45)] sm:right-8">
+       <div class="grid grid-cols-4 gap-3">
+        <div class="col-span-4 flex items-center justify-between rounded-2xl border border-white/10 bg-white/8 p-4">
+         <div>
+          <p class="text-sm text-cyan-100/65">Automation Command Center</p>
+          <p class="text-2xl font-black text-white">Data Flow Live</p>
+         </div><span class="rounded-full bg-yellow-300 px-3 py-1 text-xs font-black text-slate-950">BEST</span>
+        </div>
+        <div class="col-span-2 rounded-2xl border border-cyan-200/18 bg-cyan-300/10 p-4">
+         <div class="mb-3 flex items-end gap-2"><span class="h-12 w-5 rounded-t-lg bg-cyan-300"></span> <span class="h-20 w-5 rounded-t-lg bg-cyan-200"></span> <span class="h-8 w-5 rounded-t-lg bg-yellow-300"></span> <span class="h-16 w-5 rounded-t-lg bg-cyan-400"></span>
+         </div>
+         <p class="text-xs text-cyan-50/65">Báo cáo tự động</p>
+        </div>
+        <div class="col-span-2 rounded-2xl border border-cyan-200/18 bg-white/8 p-4">
+         <svg viewbox="0 0 160 96" class="h-24 w-full" role="img" aria-label="Biểu đồ dữ liệu hologram"><path d="M10 78 C35 35, 52 86, 76 48 S120 16, 150 34" fill="none" stroke="#22D3EE" stroke-width="5" stroke-linecap="round" /> <circle cx="10" cy="78" r="5" fill="#FACC15" /> <circle cx="76" cy="48" r="5" fill="#FACC15" /> <circle cx="150" cy="34" r="5" fill="#FACC15" />
+         </svg>
+        </div>
+        <div class="col-span-4 relative h-40 overflow-hidden rounded-2xl border border-cyan-200/18 bg-slate-900/75">
+         <div class="data-dot absolute left-4 top-24 h-2 w-2 rounded-full bg-yellow-300 shadow-[0_0_18px_rgba(250,204,21,0.95)]"></div>
+         <div class="data-dot absolute left-12 top-28 h-1.5 w-1.5 rounded-full bg-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.95)]" style="animation-delay:-0.7s"></div>
+         <div class="data-dot absolute left-20 top-20 h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.95)]" style="animation-delay:-1.6s"></div>
+         <svg viewbox="0 0 520 180" class="absolute inset-0 h-full w-full opacity-80" aria-hidden="true"><defs>
+           <lineargradient id="flowLine" x1="0" x2="1">
+            <stop stop-color="#22D3EE" stop-opacity="0.1" />
+            <stop offset="1" stop-color="#FACC15" stop-opacity="0.65" />
+           </lineargradient>
+          </defs> <path d="M0 140 C90 20, 170 150, 260 80 S430 10, 520 60" fill="none" stroke="url(#flowLine)" stroke-width="2" /> <path d="M0 105 C100 160, 190 70, 310 100 S430 150, 520 34" fill="none" stroke="#22D3EE" stroke-opacity="0.28" stroke-width="2" />
+         </svg>
+         <div class="absolute bottom-4 left-4 right-4 grid grid-cols-4 gap-2"><span class="h-10 rounded-xl bg-cyan-300/18"></span> <span class="h-16 rounded-xl bg-cyan-300/24"></span> <span class="h-12 rounded-xl bg-yellow-300/22"></span> <span class="h-20 rounded-xl bg-cyan-300/30"></span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="courses" class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+     <div class="reveal mx-auto max-w-3xl text-center">
+      <p class="font-bold uppercase tracking-[0.28em] text-yellow-300">Course Grid</p>
+      <h2 id="coursesTitle" class="mt-3 text-4xl font-black text-white sm:text-5xl">Lộ trình khóa học tạo ra hiệu suất thật</h2>
+      <p class="mt-5 text-cyan-50/70">Mỗi khóa học được thiết kế để bạn áp dụng ngay vào công việc: từ dữ liệu rời rạc đến dashboard, bot báo cáo và quy trình tự động.</p>
+     </div>
+     <div class="mt-12 grid gap-5 md:grid-cols-3">
+      <article class="course-card glass diamond-glow relative rounded-[2rem] p-6">
+       <div class="mb-6 flex items-center justify-between"><span class="rounded-2xl bg-cyan-300/12 p-4 text-cyan-200"><i data-lucide="table-2" aria-hidden="true"></i></span> <span class="rounded-full bg-yellow-300 px-3 py-1 text-xs font-black text-slate-950">Bán chạy nhất</span>
+       </div>
+       <h3 class="text-2xl font-black text-white">Excel Automation Pro</h3>
+       <p class="mt-3 text-sm leading-6 text-cyan-50/68">Tự động làm sạch dữ liệu, tạo báo cáo động và giảm thao tác thủ công bằng công thức, Power Query và macro an toàn.</p>
+       <ul class="mt-6 space-y-3 text-sm text-cyan-50/78">
+        <li class="flex gap-2"><i data-lucide="check" class="h-5 w-5 text-cyan-300" aria-hidden="true"></i> Dashboard vận hành</li>
+        <li class="flex gap-2"><i data-lucide="check" class="h-5 w-5 text-cyan-300" aria-hidden="true"></i> Chuẩn hóa file nhiều nguồn</li>
+        <li class="flex gap-2"><i data-lucide="check" class="h-5 w-5 text-cyan-300" aria-hidden="true"></i> Báo cáo chỉ với 1 nút</li>
+       </ul>
+      </article>
+      <article class="course-card glass diamond-glow relative rounded-[2rem] p-6">
+       <div class="mb-6 flex items-center justify-between"><span class="rounded-2xl bg-cyan-300/12 p-4 text-cyan-200"><i data-lucide="code-2" aria-hidden="true"></i></span> <span class="rounded-full border border-cyan-200/25 px-3 py-1 text-xs font-bold text-cyan-100">Nâng cao</span>
+       </div>
+       <h3 class="text-2xl font-black text-white">Python Office Bots</h3>
+       <p class="mt-3 text-sm leading-6 text-cyan-50/68">Xây bot đọc file, gửi email, tổng hợp dữ liệu và tạo pipeline tự động cho các tác vụ văn phòng lặp lại.</p>
+       <ul class="mt-6 space-y-3 text-sm text-cyan-50/78">
+        <li class="flex gap-2"><i data-lucide="check" class="h-5 w-5 text-cyan-300" aria-hidden="true"></i> Tự động xử lý file</li>
+        <li class="flex gap-2"><i data-lucide="check" class="h-5 w-5 text-cyan-300" aria-hidden="true"></i> Email &amp; báo cáo định kỳ</li>
+        <li class="flex gap-2"><i data-lucide="check" class="h-5 w-5 text-cyan-300" aria-hidden="true"></i> Script dễ bảo trì</li>
+       </ul>
+      </article>
+      <article class="course-card glass diamond-glow relative rounded-[2rem] p-6">
+       <div class="mb-6 flex items-center justify-between"><span class="rounded-2xl bg-cyan-300/12 p-4 text-cyan-200"><i data-lucide="bot" aria-hidden="true"></i></span> <span class="rounded-full border border-yellow-200/25 px-3 py-1 text-xs font-bold text-yellow-200">AI Workflow</span>
+       </div>
+       <h3 class="text-2xl font-black text-white">AI Productivity System</h3>
+       <p class="mt-3 text-sm leading-6 text-cyan-50/68">Thiết kế quy trình kết hợp AI, biểu mẫu và tự động hóa để đội nhóm làm việc nhanh hơn, ít lỗi hơn.</p>
+       <ul class="mt-6 space-y-3 text-sm text-cyan-50/78">
+        <li class="flex gap-2"><i data-lucide="check" class="h-5 w-5 text-cyan-300" aria-hidden="true"></i> Prompt cho vận hành</li>
+        <li class="flex gap-2"><i data-lucide="check" class="h-5 w-5 text-cyan-300" aria-hidden="true"></i> Checklist tự động</li>
+        <li class="flex gap-2"><i data-lucide="check" class="h-5 w-5 text-cyan-300" aria-hidden="true"></i> Hệ thống giao việc thông minh</li>
+       </ul>
+      </article>
+     </div>
+    </section>
+    <section id="before-after" class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+     <div class="reveal glass rounded-[2rem] p-5 sm:p-8 lg:p-10">
+      <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+       <div>
+        <p class="font-bold uppercase tracking-[0.28em] text-yellow-300">Before vs After</p>
+        <h2 class="mt-3 text-4xl font-black text-white">Kéo thanh để thấy khác biệt</h2>
+        <p class="mt-4 text-cyan-50/70">Từ một ngày ngập trong copy-paste sang một hệ thống tự chạy, tự tổng hợp, tự cảnh báo.</p>
+       </div>
+       <div>
+        <div class="before-after-track relative overflow-hidden rounded-[2rem] border border-white/15 p-5">
+         <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-3xl bg-red-400/12 p-5">
+           <p class="text-sm font-bold text-red-200">Trước</p>
+           <h3 class="mt-2 text-xl font-black text-white">Thủ công</h3>
+           <p id="beforeText" class="mt-4 text-sm leading-6 text-cyan-50/70">6 giờ gom file, sửa lỗi định dạng, gửi báo cáo từng người.</p>
+          </div>
+          <div class="rounded-3xl bg-cyan-300/12 p-5">
+           <p class="text-sm font-bold text-cyan-200">Sau</p>
+           <h3 class="mt-2 text-xl font-black text-white">Tự động hóa</h3>
+           <p id="afterText" class="mt-4 text-sm leading-6 text-cyan-50/70">15 phút kiểm tra dashboard, bot gửi báo cáo và cảnh báo tự động.</p>
+          </div>
+         </div><label for="impactRange" class="mt-6 block text-sm font-bold text-cyan-50">Mức độ tự động hóa</label> <input id="impactRange" type="range" min="0" max="100" value="65" class="mt-3 w-full accent-cyan-300">
+         <div class="mt-4 flex items-center justify-between text-sm"><span class="text-cyan-50/60">Nhiều thao tác tay</span> <span id="impactScore" class="rounded-full bg-cyan-300 px-4 py-2 font-black text-slate-950">65% tự động</span> <span class="text-cyan-50/60">Hệ thống tự chạy</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="pricing" class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+     <div class="reveal mx-auto max-w-3xl text-center">
+      <p class="font-bold uppercase tracking-[0.28em] text-yellow-300">Pricing Table</p>
+      <h2 id="pricingTitle" class="mt-3 text-4xl font-black text-white sm:text-5xl">Chọn gói học phù hợp với mục tiêu của bạn</h2>
+     </div>
+     <div class="mt-12 grid gap-5 lg:grid-cols-3">
+      <article class="glass rounded-[2rem] p-7">
+       <h3 class="text-2xl font-black text-white">Starter</h3>
+       <p class="mt-2 text-cyan-50/65">Cho cá nhân muốn bắt đầu tự động hóa.</p>
+       <p class="mt-7 text-4xl font-black text-cyan-200">2.900K</p>
+       <ul class="mt-6 space-y-3 text-sm text-cyan-50/75">
+        <li>✓ Excel automation nền tảng</li>
+        <li>✓ 12 bài học thực hành</li>
+        <li>✓ Mẫu dashboard cơ bản</li>
+       </ul><button class="openForm glow-button mt-8 w-full rounded-full border border-cyan-200/25 px-5 py-3 font-bold text-cyan-50 hover:bg-cyan-300/10">Nhận tư vấn</button>
+      </article>
+      <article class="glass diamond-glow relative rounded-[2rem] border-cyan-300/40 p-7"><span class="absolute right-6 top-6 rounded-full bg-yellow-300 px-3 py-1 text-xs font-black text-slate-950">Bán chạy nhất</span>
+       <h3 class="text-2xl font-black text-white">Professional</h3>
+       <p class="mt-2 text-cyan-50/65">Cho người muốn triển khai vào công việc ngay.</p>
+       <p class="mt-7 text-4xl font-black text-cyan-200">5.900K</p>
+       <ul class="mt-6 space-y-3 text-sm text-cyan-50/75">
+        <li>✓ Excel + Python office bots</li>
+        <li>✓ 28 bài học dự án thực tế</li>
+        <li>✓ Review bài tập cá nhân</li>
+        <li>✓ Bộ template tự động hóa</li>
+       </ul><button class="openForm glow-button mt-8 w-full rounded-full bg-cyan-300 px-5 py-3 font-black text-slate-950">Đăng ký ngay</button>
+      </article>
+      <article class="glass rounded-[2rem] p-7">
+       <h3 class="text-2xl font-black text-white">Team Lab</h3>
+       <p class="mt-2 text-cyan-50/65">Cho đội nhóm cần chuẩn hóa quy trình.</p>
+       <p class="mt-7 text-4xl font-black text-cyan-200">Liên hệ</p>
+       <ul class="mt-6 space-y-3 text-sm text-cyan-50/75">
+        <li>✓ Workshop riêng cho team</li>
+        <li>✓ Tư vấn workflow nội bộ</li>
+        <li>✓ Tài liệu theo phòng ban</li>
+        <li>✓ Roadmap triển khai 30 ngày</li>
+       </ul><button class="openForm glow-button mt-8 w-full rounded-full border border-cyan-200/25 px-5 py-3 font-bold text-cyan-50 hover:bg-cyan-300/10">Tư vấn đội nhóm</button>
+      </article>
+     </div>
+    </section>
+    <section id="testimonial" class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+     <div class="reveal testimonial-frame rounded-[2rem] bg-slate-950/72 p-1">
+      <div class="grid gap-8 rounded-[1.8rem] border border-white/12 bg-white/8 p-6 backdrop-blur-2xl md:grid-cols-[0.9fr_1.1fr] md:p-9">
+       <div class="grid min-h-[260px] place-items-center rounded-[1.5rem] border border-cyan-200/18 bg-slate-900/70"><button id="videoButton" class="glow-button grid h-24 w-24 place-items-center rounded-full bg-cyan-300 text-slate-950" aria-label="Phát testimonial mẫu"> <i data-lucide="play" class="h-10 w-10" aria-hidden="true"></i> </button>
+       </div>
+       <div class="flex flex-col justify-center">
+        <p class="font-bold uppercase tracking-[0.28em] text-yellow-300">Video Testimonial</p>
+        <h2 class="mt-3 text-4xl font-black text-white">“Tôi không còn sợ deadline báo cáo cuối tháng.”</h2>
+        <p class="mt-5 text-lg leading-8 text-cyan-50/72">Sau 4 tuần, tôi tự xây được dashboard và bot tổng hợp dữ liệu cho team sales. Việc từng mất cả ngày giờ chỉ còn vài phút kiểm tra.</p>
+        <p class="mt-6 font-bold text-cyan-200">— Minh Anh, Operations Executive</p>
+        <p id="videoStatus" class="mt-4 hidden rounded-2xl border border-cyan-200/20 bg-cyan-300/10 p-4 text-sm text-cyan-50/75">Đây là khung video testimonial mẫu trong Canva Code. Bạn có thể thay bằng video thật khi đưa vào thiết kế hoặc website.</p>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="mx-auto w-full max-w-7xl px-4 pb-24 pt-8 sm:px-6 lg:px-8">
+     <div class="reveal glass rounded-[2rem] p-8 text-center sm:p-12">
+      <h2 class="text-4xl font-black text-white sm:text-5xl">Sẵn sàng để văn phòng của bạn vận hành như tương lai?</h2>
+      <p class="mx-auto mt-5 max-w-2xl text-cyan-50/70">Bắt đầu bằng một buổi tư vấn nhanh để xác định quy trình nào nên tự động hóa trước.</p><button class="openForm glow-button mt-8 rounded-full bg-cyan-300 px-8 py-4 font-black text-slate-950">Đăng ký tư vấn miễn phí</button>
+     </div>
+    </section>
+   </main>
+   <footer class="relative z-10 border-t border-white/10 px-4 py-8 text-center text-sm text-cyan-50/55">
+    © 2026 AutoMaster Academy · Làm việc thông minh hơn, không phải lâu hơn.
+   </footer><button id="fabButton" class="fab-bot fixed bottom-5 right-5 z-50 grid h-16 w-16 place-items-center rounded-3xl border border-yellow-200/30 bg-cyan-300 text-slate-950 shadow-2xl" aria-label="Mở form tư vấn nhanh"> <i data-lucide="bot" class="h-8 w-8" aria-hidden="true"></i> </button>
+   <div id="consultModal" class="app-modal fixed inset-0 z-[60] items-center justify-center bg-slate-950/78 p-4 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="glass w-full max-w-lg rounded-[2rem] p-6 sm:p-8">
+     <div class="flex items-start justify-between gap-4">
+      <div>
+       <p class="font-bold uppercase tracking-[0.25em] text-yellow-300">Quick Consult</p>
+       <h2 id="formTitle" class="mt-2 text-3xl font-black text-white">Nhận tư vấn lộ trình tự động hóa</h2>
+      </div><button id="closeModal" class="rounded-full border border-white/15 p-2 text-cyan-50 hover:bg-white/10" aria-label="Đóng form"> <i data-lucide="x" aria-hidden="true"></i> </button>
+     </div>
+     <form id="consultForm" class="mt-6 space-y-4">
+      <div><label for="name" class="mb-2 block text-sm font-bold text-cyan-50">Họ và tên</label> <input id="name" name="name" required type="text" class="w-full rounded-2xl border border-white/15 bg-white/8 px-4 py-3 text-white placeholder:text-cyan-50/38" placeholder="Ví dụ: Nguyễn Minh Anh">
+      </div>
+      <div><label for="email" class="mb-2 block text-sm font-bold text-cyan-50">Email</label> <input id="email" name="email" required type="email" class="w-full rounded-2xl border border-white/15 bg-white/8 px-4 py-3 text-white placeholder:text-cyan-50/38" placeholder="email@congty.com">
+      </div>
+      <div><label for="phone" class="mb-2 block text-sm font-bold text-cyan-50">Số điện thoại</label> <input id="phone" name="phone" type="tel" class="w-full rounded-2xl border border-white/15 bg-white/8 px-4 py-3 text-white placeholder:text-cyan-50/38" placeholder="Tuỳ chọn">
+      </div>
+      <div><label for="goal" class="mb-2 block text-sm font-bold text-cyan-50">Bạn muốn tự động hóa điều gì?</label> <textarea id="goal" name="goal" rows="4" required class="w-full rounded-2xl border border-white/15 bg-white/8 px-4 py-3 text-white placeholder:text-cyan-50/38" placeholder="Ví dụ: báo cáo doanh số, tổng hợp file Excel, gửi email định kỳ..."></textarea>
+      </div>
+      <p id="formMessage" class="hidden rounded-2xl border p-3 text-sm"></p><button id="submitButton" type="submit" class="glow-button w-full rounded-full bg-cyan-300 px-6 py-4 font-black text-slate-950"> Gửi tư vấn </button>
+     </form>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#0F172A",
+      surface_color: "#164E63",
+      text_color: "#EAFBFF",
+      primary_action_color: "#22D3EE",
+      secondary_action_color: "#FACC15",
+      font_family: "Chakra Petch",
+      font_size: 16,
+      brand_text: "AutoMaster Academy",
+      hero_badge: "Lộ trình tăng tốc năng suất 2026",
+      hero_title: "Làm chủ Tự động hóa & Hiệu suất Văn phòng",
+      hero_subtitle: "Biến công việc lặp lại thành hệ thống tự vận hành. Học cách dùng Excel, Python và AI để tạo báo cáo, xử lý dữ liệu và tối ưu quy trình như một chuyên gia vận hành tương lai.",
+      cta_text: "Đăng ký ngay",
+      courses_title: "Lộ trình khóa học tạo ra hiệu suất thật",
+      pricing_title: "Chọn gói học phù hợp với mục tiêu của bạn",
+      form_title: "Nhận tư vấn lộ trình tự động hóa",
+      form_button_text: "Gửi tư vấn"
+    };
+
+    let currentRecords = [];
+    let dataReady = false;
+
+    function getConfigValue(config, key) {
+      return config[key] || defaultConfig[key];
+    }
+
+    function applyConfig(config) {
+      const background = getConfigValue(config, "background_color");
+      const surface = getConfigValue(config, "surface_color");
+      const text = getConfigValue(config, "text_color");
+      const primary = getConfigValue(config, "primary_action_color");
+      const secondary = getConfigValue(config, "secondary_action_color");
+      const font = getConfigValue(config, "font_family");
+      const baseSize = Number(getConfigValue(config, "font_size")) || 16;
+      const stack = `${font}, "Chakra Petch", sans-serif`;
+
+      const app = document.getElementById("app");
+      app.style.background = `radial-gradient(circle at 20% 10%, ${primary}38, transparent 28%), radial-gradient(circle at 85% 18%, ${secondary}24, transparent 22%), radial-gradient(circle at 50% 90%, ${surface}55, transparent 32%), ${background}`;
+      app.style.color = text;
+      app.style.fontFamily = stack;
+
+      document.getElementById("brandText").textContent = getConfigValue(config, "brand_text");
+      document.getElementById("heroBadge").lastChild.textContent = getConfigValue(config, "hero_badge");
+      document.getElementById("heroTitle").textContent = getConfigValue(config, "hero_title");
+      document.getElementById("heroSubtitle").textContent = getConfigValue(config, "hero_subtitle");
+      document.getElementById("mainCta").textContent = getConfigValue(config, "cta_text");
+      document.getElementById("headerCta").textContent = getConfigValue(config, "cta_text");
+      document.getElementById("coursesTitle").textContent = getConfigValue(config, "courses_title");
+      document.getElementById("pricingTitle").textContent = getConfigValue(config, "pricing_title");
+      document.getElementById("formTitle").textContent = getConfigValue(config, "form_title");
+      document.getElementById("submitButton").textContent = getConfigValue(config, "form_button_text");
+
+      document.querySelectorAll(".glow-button, .bg-cyan-300").forEach(el => {
+        el.style.backgroundColor = primary;
+      });
+      document.querySelectorAll(".text-cyan-200, .text-cyan-300").forEach(el => {
+        el.style.color = primary;
+      });
+      document.querySelectorAll(".bg-yellow-300, .text-yellow-300").forEach(el => {
+        if (el.classList.contains("bg-yellow-300")) el.style.backgroundColor = secondary;
+        if (el.classList.contains("text-yellow-300")) el.style.color = secondary;
+      });
+      document.querySelectorAll(".glass").forEach(el => {
+        el.style.backgroundColor = `${surface}55`;
+      });
+      document.querySelectorAll("h1, h2, h3, p, a, button, label, input, textarea, li, span").forEach(el => {
+        el.style.fontFamily = stack;
+      });
+
+      document.getElementById("heroTitle").style.fontSize = `${baseSize * 3.7}px`;
+      document.querySelectorAll("h2").forEach(el => el.style.fontSize = `${baseSize * 2.45}px`);
+      document.querySelectorAll("h3").forEach(el => el.style.fontSize = `${baseSize * 1.45}px`);
+      document.querySelectorAll("p, li, label, input, textarea, button, a").forEach(el => el.style.fontSize = `${baseSize}px`);
+      document.querySelectorAll(".text-xs").forEach(el => el.style.fontSize = `${baseSize * 0.75}px`);
+      document.querySelectorAll(".text-sm").forEach(el => el.style.fontSize = `${baseSize * 0.88}px`);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfig(config);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["brand_text", config.brand_text || defaultConfig.brand_text],
+          ["hero_badge", config.hero_badge || defaultConfig.hero_badge],
+          ["hero_title", config.hero_title || defaultConfig.hero_title],
+          ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+          ["cta_text", config.cta_text || defaultConfig.cta_text],
+          ["courses_title", config.courses_title || defaultConfig.courses_title],
+          ["pricing_title", config.pricing_title || defaultConfig.pricing_title],
+          ["form_title", config.form_title || defaultConfig.form_title],
+          ["form_button_text", config.form_button_text || defaultConfig.form_button_text]
+        ])
+      });
+    } else {
+      applyConfig(defaultConfig);
+    }
+
+    const dataHandler = {
+      onDataChanged(data) {
+        currentRecords = data || [];
+      }
+    };
+
+    async function initData() {
+      if (!window.dataSdk) return;
+      const result = await window.dataSdk.init(dataHandler);
+      dataReady = result.isOk;
+      if (!result.isOk) {
+        showFormMessage("Không thể kết nối Canva Sheet lúc này. Vui lòng thử lại sau.", false);
+      }
+    }
+
+    function showFormMessage(message, success) {
+      const messageEl = document.getElementById("formMessage");
+      messageEl.textContent = message;
+      messageEl.classList.remove("hidden");
+      messageEl.className = success
+        ? "rounded-2xl border border-cyan-200/30 bg-cyan-300/10 p-3 text-sm text-cyan-50"
+        : "rounded-2xl border border-yellow-200/35 bg-yellow-300/10 p-3 text-sm text-yellow-100";
+    }
+
+    function setSubmitting(isSubmitting) {
+      const button = document.getElementById("submitButton");
+      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      button.disabled = isSubmitting;
+      button.textContent = isSubmitting ? "Đang gửi..." : getConfigValue(config, "form_button_text");
+      button.style.opacity = isSubmitting ? "0.7" : "1";
+    }
+
+    async function submitConsultForm(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+
+      if (!window.dataSdk || !dataReady) {
+        showFormMessage("Canva Sheet chưa sẵn sàng. Vui lòng thử lại sau vài giây.", false);
+        return;
+      }
+
+      if (currentRecords.length >= 999) {
+        showFormMessage("Đã đạt giới hạn 999 lượt đăng ký. Vui lòng xóa bớt dữ liệu trong Canva Sheet trước khi nhận thêm.", false);
+        return;
+      }
+
+      setSubmitting(true);
+
+      const payload = {
+        id: `lead-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        goal: form.goal.value.trim(),
+        created_at: new Date().toISOString()
+      };
+
+      const result = await window.dataSdk.create(payload);
+      setSubmitting(false);
+
+      if (result.isOk) {
+        form.reset();
+        showFormMessage("Đã gửi thành công! Thông tin tư vấn đã được lưu vào Canva Sheet.", true);
+      } else {
+        showFormMessage("Gửi chưa thành công. Vui lòng thử lại sau.", false);
+      }
+    }
+
+    function initParticles() {
+      const canvas = document.getElementById("particleCanvas");
+      const ctx = canvas.getContext("2d");
+      const shell = document.getElementById("app");
+      let particles = [];
+
+      function resize() {
+        const rect = shell.getBoundingClientRect();
+        canvas.width = Math.max(320, Math.floor(rect.width));
+        canvas.height = Math.max(320, Math.floor(rect.height));
+        const count = Math.min(80, Math.floor(canvas.width / 16));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.7 + 0.6
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(34, 211, 238, 0.78)";
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(34, 211, 238, ${0.16 * (1 - dist / 120)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        });
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+      window.addEventListener("resize", resize);
+    }
+
+    function initCounters() {
+      const counters = document.querySelectorAll(".counter");
+      const run = (counter) => {
+        const target = Number(counter.dataset.target);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 56));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          counter.textContent = current;
+        }, 24);
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !entry.target.dataset.done) {
+            entry.target.dataset.done = "true";
+            run(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+
+      counters.forEach(counter => observer.observe(counter));
+    }
+
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    }
+
+    function initInteractions() {
+      const shell = document.getElementById("app");
+      const holo = document.getElementById("parallaxHolo");
+
+      shell.addEventListener("scroll", () => {
+        const y = shell.scrollTop;
+        if (holo) {
+          holo.style.marginTop = `${Math.sin(y / 160) * 10}px`;
+        }
+      });
+
+      const impactRange = document.getElementById("impactRange");
+      const impactScore = document.getElementById("impactScore");
+      const beforeText = document.getElementById("beforeText");
+      const afterText = document.getElementById("afterText");
+
+      impactRange.addEventListener("input", () => {
+        const value = Number(impactRange.value);
+        impactScore.textContent = `${value}% tự động`;
+        beforeText.textContent = value < 40
+          ? "Nhiều giờ copy-paste, kiểm tra lỗi thủ công và báo cáo bị trễ."
+          : "Một số bước vẫn thủ công, nhưng dữ liệu bắt đầu được gom tự động.";
+        afterText.textContent = value > 70
+          ? "Bot xử lý dữ liệu, cập nhật dashboard và gửi cảnh báo gần như tự vận hành."
+          : "Quy trình bán tự động giúp giảm lỗi và tiết kiệm thời gian đáng kể.";
+      });
+
+      const modal = document.getElementById("consultModal");
+      const openButtons = document.querySelectorAll(".openForm");
+      const fab = document.getElementById("fabButton");
+      const close = document.getElementById("closeModal");
+
+      function openModal() {
+        modal.classList.add("open");
+        document.getElementById("name").focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+      }
+
+      openButtons.forEach(btn => btn.addEventListener("click", openModal));
+      fab.addEventListener("click", openModal);
+      close.addEventListener("click", closeModal);
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
+      });
+
+      document.getElementById("consultForm").addEventListener("submit", submitConsultForm);
+
+      document.getElementById("videoButton").addEventListener("click", () => {
+        document.getElementById("videoStatus").classList.toggle("hidden");
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) lucide.createIcons();
+      initParticles();
+      initCounters();
+      initReveal();
+      initInteractions();
+      initData();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fdff716b0dd37d3',t:'MTc3OTE2MDgyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
